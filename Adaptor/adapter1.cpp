@@ -22,11 +22,13 @@ class AdvancedMediaPlayer {
 
 
 //concrete class
+//Adaptee...Does the useful work, but has the wrong interface
 class VlcPlayer: public AdvancedMediaPlayer {
     public:
         void playVlc(string fileName) {
             cout << "Playing vlc file. Name: " + fileName << endl;		
         }
+        //.............
         void playMp4(string fileName) {
             cout << "Vlc player cannot play mp4." << endl;
         }
@@ -37,8 +39,10 @@ class VlcPlayer: public AdvancedMediaPlayer {
 
 
 //concrete class
+//Adaptee...Does the useful work, but has the wrong interface
 class Mp4Player: public AdvancedMediaPlayer {
     public:
+        //......................
         void playVlc(string fileName) {
             cout << "Mp4 player cannot play vlc." << endl;		
         }
@@ -52,7 +56,13 @@ class Mp4Player: public AdvancedMediaPlayer {
 
 
 
-//client 
+
+
+
+
+
+
+//Adapter.... implements the target and holds an adaptee inside
 class MediaAdapter: public MediaPlayer {
     public:
         MediaAdapter(string audioType){
@@ -62,6 +72,9 @@ class MediaAdapter: public MediaPlayer {
                 advancedMusicPlayer = new Mp4Player();
             }	
         }
+
+
+
         void play(string audioType, string fileName) {
             if(audioType == "vlc"){
                 advancedMusicPlayer->playVlc(fileName);
@@ -71,15 +84,16 @@ class MediaAdapter: public MediaPlayer {
         }
         AdvancedMediaPlayer *advancedMusicPlayer;
 };
-
-
-
-
-
-
+//
+//
+//
+//
+//
+//used in main 
 class AudioPlayer: public MediaPlayer {
     public:
-        MediaAdapter *mediaAdapter; 
+        MediaAdapter *mediaAdapter; //////////////////////
+
         void play(string audioType, string fileName) {	
             if(audioType == "mp3"){
                 cout << "Playing mp3 file. Name: " + fileName << endl;			
@@ -95,7 +109,7 @@ class AudioPlayer: public MediaPlayer {
 
 
 
-
+//client 
 int main() {
       AudioPlayer *audioPlayer = new AudioPlayer();
       audioPlayer->play("mp3", "beyond the horizon.mp3");

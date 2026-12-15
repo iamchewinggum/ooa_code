@@ -79,6 +79,20 @@ class ZuluTime: public Time {
     }
 };
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 int main() {
   Time *times[3];
   times[0] = new Time(14, 30);
@@ -87,3 +101,6 @@ int main() {
   for (int i = 0; i < 3; i++)
     times[i]->tell();
 }
+
+
+

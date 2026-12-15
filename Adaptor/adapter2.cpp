@@ -1,23 +1,26 @@
 #include <iostream>
 
 using namespace std;
-
+//an alias for the type int 
 typedef int Coordinate;
 typedef int Dimension;
 
+
+
+
 // Desired interface
-class Rectangle
-{
+class Rectangle{
   public:
     virtual void draw() = 0;
 };
 
+
+
+
 // Legacy component
-class LegacyRectangle
-{
+class LegacyRectangle{
   public:
-    LegacyRectangle(Coordinate x1, Coordinate y1, Coordinate x2, Coordinate y2)
-    {
+    LegacyRectangle(Coordinate x1, Coordinate y1, Coordinate x2, Coordinate y2){
         x1_ = x1;
         y1_ = y1;
         x2_ = x2;
@@ -25,8 +28,7 @@ class LegacyRectangle
         cout << "LegacyRectangle:  create.  (" << x1_ << "," << y1_ << ") => ("
           << x2_ << "," << y2_ << ")" << endl;
     }
-    void oldDraw()
-    {
+    void oldDraw(){
         cout << "LegacyRectangle:  oldDraw.  (" << x1_ << "," << y1_ << 
           ") => (" << x2_ << "," << y2_ << ")" << endl;
     }
@@ -37,25 +39,30 @@ class LegacyRectangle
     Coordinate y2_;
 };
 
+
+
+
+
+
 // Adapter wrapper
-class RectangleAdapter: public Rectangle, private LegacyRectangle
-{
+class RectangleAdapter: public Rectangle, private LegacyRectangle{
   public:
     RectangleAdapter(Coordinate x, Coordinate y, Dimension w, Dimension h):
-      LegacyRectangle(x, y, x + w, y + h)
-    {
+      LegacyRectangle(x, y, x + w, y + h){
         cout << "RectangleAdapter: create.  (" << x << "," << y << 
           "), width = " << w << ", height = " << h << endl;
     }
-    virtual void draw()
-    {
+    virtual void draw(){
         cout << "RectangleAdapter: draw." << endl;
         oldDraw();
     }
 };
 
-int main()
-{
+
+
+
+
+int main(){
   Rectangle *r = new RectangleAdapter(120, 200, 60, 40);
   r->draw();
 }
