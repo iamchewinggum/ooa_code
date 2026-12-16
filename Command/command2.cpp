@@ -3,17 +3,20 @@
 
 using namespace std;
 
-class Person;
+class Person;//forward declaration 
+//a class named Person exists, and I'll define it later
 
-int calc(int a, int b){
-    ;
-}
 
-class Command
-{
+
+/*
+Something like Person p; inside Command would not work, because that requires the full definition.
+*/
+
+class Command{
     // 1. Create a class that encapsulates an object and a member function
     // a pointer to a member function (the attribute's name is "method")
-    Person *object; //    
+    Person *object; //Has a *, so its a pointer to a Person 
+
     void(Person:: *method)();
     
     //void (Person:: *pmf) () = &Person::passOn; Pointer to a member function
@@ -21,53 +24,64 @@ class Command
 
     
   public:
-    Command(Person *obj = 0, void(Person:: *meth)() = 0)
-    {
+    Command(Person *obj = 0, void(Person:: *meth)() = 0){
         object = obj; // the argument's name is "meth"
         method = meth;
     }
-    void execute()
-    {
+
+
+
+
+    void execute(){
         (object->*method)(); // invoke the method on the object
     }
 };
 
-class Person
-{
+
+
+
+
+
+class Person{
     string name;
 
     // cmd is a "black box", it is a method invocation
     // promoted to "full object status"
-    Command cmd; 
+    Command cmd; //no *, so it's an Actual Command
   public:
-    Person(string n, Command c): cmd(c)
-    {
+    Person(string n, Command c): cmd(c){
         name = n;
     }
-    void talk()
-    {
+
+
+    void talk(){
         // "this" is the sender, cmd has the receiver
         cout << name << " is talking" << endl;
         cmd.execute(); // ask the "black box" to callback the receiver
     }
-    void passOn()
-    {
+
+    void passOn(){
         cout << name << " is passing on" << endl;
         
         // 4. When the sender is ready to callback to the receiver,
         // it calls execute()
         cmd.execute(); 
     }
-    void gossip()
-    {
+
+    void gossip(){
         cout << name << " is gossiping" << endl;
         cmd.execute();
     }
-    void listen()
-    {
+
+    void listen(){
         cout << name << " is listening" << endl;
     }
 };
+
+
+
+
+
 
 int main()
 {
@@ -84,3 +98,8 @@ int main()
   Person fred("Fred", Command(&barney, &Person::passOn));
   fred.talk();
 }
+
+
+
+
+
