@@ -2,6 +2,7 @@
 
 using namespace std;
 
+
 class Toy {
   public:
     virtual void play() {
@@ -9,17 +10,28 @@ class Toy {
     }
 };
 
+
+
+
 class ToyWithScope: public Toy {
   public:
+
     void play() {
         Toy::play();
         improveAccuracy();
     };
+
   private:
     void improveAccuracy() {
         cout << "accurately ";
     }
 };
+
+
+
+
+
+
 
 class ToyWithMuffler: public Toy {
   public:
@@ -33,6 +45,14 @@ class ToyWithMuffler: public Toy {
     }
 };
 
+
+
+
+
+
+
+
+
 int main() {
   Toy toy1;
   ToyWithScope toy2;
@@ -44,3 +64,8 @@ int main() {
   toy3.play();
   cout << '\n';
 }
+
+
+
+
+

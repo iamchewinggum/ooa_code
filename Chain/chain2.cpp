@@ -5,37 +5,55 @@
 
 using namespace std;
 
-class Component
-{
+
+
+
+
+
+
+class Component{
     int value;
     Component *next; // 1. "next" pointer in the base class
-  public:
-    Component(int v, Component *n)
-    {
+
+
+
+    public:
+    Component(int v, Component *n){
         value = v;
         next = n;
     }
-    void setNext(Component *n)
-    {
+
+
+
+    void setNext(Component *n){
         next = n;
     }
-    virtual void traverse()
-    {
+
+
+
+    virtual void traverse(){
         cout << value << ' ';
     }
+
+
     // 2. The "chain" method in the base class always delegates to the next obj
-    virtual void volunteer()
-    {
+    virtual void volunteer(){
         next->volunteer();
     }
 };
 
-class Primitive: public Component
-{
+
+
+
+
+
+
+class Primitive: public Component{
   public:
     Primitive(int val, Component *n = 0): Component(val, n){}
-     /*virtual*/void volunteer()
-    {
+
+
+    /*virtual*/void volunteer(){
         Component::traverse();
         // 3. Primitive objects don't handle volunteer requests 5 times out of 6
         if (rand() *100 % 6 != 0)
@@ -44,27 +62,44 @@ class Primitive: public Component
     }
 };
 
-class Composite: public Component
-{
+
+
+
+
+
+
+class Composite: public Component{
     vector < Component * > children;
   public:
+
     Composite(int val, Component *n = 0): Component(val, n){}
-    void add(Component *c)
-    {
+  
+  
+    void add(Component *c){
         children.push_back(c);
     }
-     /*virtual*/void traverse()
-    {
+     /*virtual*/void traverse(){
         Component::traverse();
         for (int i = 0; i < children.size(); i++)
           children[i]->traverse();
-    }
-    // 3. Composite objects never handle volunteer requests
-     /*virtual*/void volunteer()
-    {
+  
+      }
+
+
+      // 3. Composite objects never handle volunteer requests
+     /*virtual*/void volunteer(){
         Component::volunteer();
     }
 };
+
+
+
+
+
+
+
+
+
 
 int main()
 {

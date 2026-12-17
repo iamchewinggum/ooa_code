@@ -5,7 +5,7 @@ using namespace std;
 
 class Person;//forward declaration 
 //a class named Person exists, and I'll define it later
-
+//person exist, define later 
 
 
 /*
@@ -16,17 +16,20 @@ class Command{
     // 1. Create a class that encapsulates an object and a member function
     // a pointer to a member function (the attribute's name is "method")
     Person *object; //Has a *, so its a pointer to a Person 
-
+    //who...address of a person 
     void(Person:: *method)();
-    
+    //what which person function to call
+
     //void (Person:: *pmf) () = &Person::passOn; Pointer to a member function
     //int *pf(int a, int b) = &calc; Pointer to function
 
     
   public:
     Command(Person *obj = 0, void(Person:: *meth)() = 0){
-        object = obj; // the argument's name is "meth"
+        object = obj; // the argument's name is "meth" 
+        //save who 
         method = meth;
+        //save what
     }
 
 

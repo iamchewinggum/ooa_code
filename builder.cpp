@@ -4,108 +4,116 @@
 
 using namespace std;
 
-enum PersistenceType
-{
+
+
+enum PersistenceType{
   File, Queue, Pathway
 };
 
-struct PersistenceAttribute
-{
+
+
+
+struct PersistenceAttribute{
   PersistenceType type;
   char value[30];
 };
 
-class DistrWorkPackage
-{
+
+
+
+
+class DistrWorkPackage{
+
+
   public:
-    DistrWorkPackage(char *type)
-    {
+    DistrWorkPackage(char *type){
         sprintf(_desc, "Distributed Work Package for: %s", type);
     }
-    void setFile(char *f, char *v)
-    {
+    void setFile(char *f, char *v){
         sprintf(_temp, "\n  File(%s): %s", f, v);
         strcat(_desc, _temp);
     }
-    void setQueue(char *q, char *v)
-    {
+
+
+    void setQueue(char *q, char *v){
         sprintf(_temp, "\n  Queue(%s): %s", q, v);
         strcat(_desc, _temp);
     }
-    void setPathway(char *p, char *v)
-    {
+
+
+
+    void setPathway(char *p, char *v){
         sprintf(_temp, "\n  Pathway(%s): %s", p, v);
         strcat(_desc, _temp);
     }
-    const char *getState()
-    {
+
+
+    const char *getState(){
         return _desc;
     }
   private:
     char _desc[200], _temp[80];
 };
 
-class Builder
-{
+
+
+
+
+class Builder{
   public:
     virtual void configureFile(char*) = 0;
     virtual void configureQueue(char*) = 0;
     virtual void configurePathway(char*) = 0;
-    DistrWorkPackage *getResult()
-    {
+    DistrWorkPackage *getResult(){
         return _result;
     }
   protected:
     DistrWorkPackage *_result;
 };
 
-class UnixBuilder: public Builder
-{
+
+
+
+
+class UnixBuilder: public Builder{
   public:
-    UnixBuilder()
-    {
+    UnixBuilder(){
         _result = new DistrWorkPackage("Unix");
     }
-    void configureFile(char *name)
-    {
+    void configureFile(char *name){
         _result->setFile("flatFile", name);
     }
-    void configureQueue(char *queue)
-    {
+    void configureQueue(char *queue){
         _result->setQueue("FIFO", queue);
     }
-    void configurePathway(char *type)
-    {
+    void configurePathway(char *type){
         _result->setPathway("thread", type);
     }
 };
 
-class VmsBuilder: public Builder
-{
+
+
+
+
+class VmsBuilder: public Builder{
   public:
-    VmsBuilder()
-    {
+    VmsBuilder(){
         _result = new DistrWorkPackage("Vms");
     }
-    void configureFile(char *name)
-    {
+    void configureFile(char *name){
         _result->setFile("ISAM", name);
     }
-    void configureQueue(char *queue)
-    {
+    void configureQueue(char *queue){
         _result->setQueue("priority", queue);
     }
-    void configurePathway(char *type)
-    {
+    void configurePathway(char *type){
         _result->setPathway("LWP", type);
     }
 };
 
-class Reader
-{
+class Reader{
   public:
-    void setBuilder(Builder *b)
-    {
+    void setBuilder(Builder *b){
         _builder = b;
     }
     void construct(PersistenceAttribute[], int);
@@ -113,8 +121,11 @@ class Reader
     Builder *_builder;
 };
 
-void Reader::construct(PersistenceAttribute list[], int num)
-{
+
+
+
+
+void Reader::construct(PersistenceAttribute list[], int num){
   for (int i = 0; i < num; i++)
     if (list[i].type == File)
       _builder->configureFile(list[i].value);
@@ -152,8 +163,7 @@ PersistenceAttribute input[NUM_ENTRIES] =
   }
 };
 
-int main()
-{
+int main(){
   UnixBuilder unixBuilder;
   VmsBuilder vmsBuilder;
   Reader reader;
@@ -166,3 +176,39 @@ int main()
   reader.construct(input, NUM_ENTRIES);
   cout << vmsBuilder.getResult()->getState() << endl;
 }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

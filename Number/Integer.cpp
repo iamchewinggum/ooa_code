@@ -36,3 +36,4 @@ NumberPtr Integer :: operator+(const Number& secNum){
         return NumberPtr();
     }
 }
+      

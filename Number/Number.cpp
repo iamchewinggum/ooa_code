@@ -12,4 +12,4 @@ NumberPtr Number :: getInstance(std::string &numType, int a[]){
     } else {
         return NumberPtr();
     }
-}
+}      

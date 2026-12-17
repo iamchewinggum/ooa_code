@@ -15,9 +15,20 @@ Fraction :: Fraction(int _num, int _den){
     value = _num/_den;
 }
 
+
+
+
+
+
 void Fraction :: display(){
     cout << numerator << "/" << denominator << endl;
 }
+
+
+
+
+
+
 
 bool Fraction :: operator== (const Number& secNum){
     if (typeid(secNum)==typeid(Integer)){
@@ -29,10 +40,15 @@ bool Fraction :: operator== (const Number& secNum){
     }
 }
 
+ 
+
+
+
+
 /*
  * Integer + Fraction = Fraction; Integer + Integer = Integer; Fraction + Fraction = Fraction.
  */
-shared_ptr<Number> Fraction :: operator+(const Number& secNum){
+shared_ptr<Number> Fraction :: operator+(const Number& secNum){//const Number& .... that value is the orginal so it does change in the end not a copy and secNum is the name of the variable 
     if (typeid(secNum)==typeid(Integer)){
         int sumNumerator = this->getNumerator()+this->getDenominator()*((Integer&)secNum).getValue();
         return NumberPtr(new Fraction (sumNumerator, this->getDenominator()));
@@ -47,3 +63,4 @@ shared_ptr<Number> Fraction :: operator+(const Number& secNum){
 }
 
 
+  

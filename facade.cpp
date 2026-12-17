@@ -2,23 +2,22 @@
 
 using namespace std;
 
-class MisDepartment
-{
+class MisDepartment{
   public:
-    void submitNetworkRequest()
-    {
+    void submitNetworkRequest(){
         _state = 0;
     }
-    bool checkOnStatus()
-    {
+
+
+
+    bool checkOnStatus(){
         _state++;
         if (_state == Complete)
           return 1;
         return 0;
     }
   private:
-    enum States
-    {
+    enum States{
         Received, DenyAllKnowledge, ReferClientToFacilities,
           FacilitiesHasNotSentPaperwork, ElectricianIsNotDone,
           ElectricianDidItWrong, DispatchTechnician, SignedOff, DoesNotWork,
@@ -27,81 +26,109 @@ class MisDepartment
     int _state;
 };
 
-class ElectricianUnion
-{
+
+
+
+
+
+class ElectricianUnion{
   public:
-    void submitNetworkRequest()
-    {
+    void submitNetworkRequest(){
         _state = 0;
     }
-    bool checkOnStatus()
-    {
+
+
+
+    bool checkOnStatus(){
         _state++;
         if (_state == Complete)
           return 1;
         return 0;
     }
+
+
+
+
   private:
-    enum States
-    {
+    enum States{
         Received, RejectTheForm, SizeTheJob, SmokeAndJokeBreak,
           WaitForAuthorization, DoTheWrongJob, BlameTheEngineer, WaitToPunchOut,
           DoHalfAJob, ComplainToEngineer, GetClarification, CompleteTheJob,
           TurnInThePaperwork, Complete
     };
+
+
     int _state;
 };
 
-class FacilitiesDepartment
-{
+
+
+
+
+
+class FacilitiesDepartment{
   public:
-    void submitNetworkRequest()
-    {
+    void submitNetworkRequest(){
         _state = 0;
     }
-    bool checkOnStatus()
-    {
+
+
+    bool checkOnStatus(){
         _state++;
         if (_state == Complete)
           return 1;
         return 0;
     }
+
+
+
   private:
-    enum States
-    {
+    enum States{
         Received, AssignToEngineer, EngineerResearches, RequestIsNotPossible,
           EngineerLeavesCompany, AssignToNewEngineer, NewEngineerResearches,
           ReassignEngineer, EngineerReturns, EngineerResearchesAgain,
           EngineerFillsOutPaperWork, Complete
     };
+
+
     int _state;
 };
 
-class FacilitiesFacade
-{
+
+
+
+
+
+
+class FacilitiesFacade{
   public:
-    FacilitiesFacade()
-    {
+    FacilitiesFacade(){
         _count = 0;
     }
-    void submitNetworkRequest()
-    {
+
+
+
+    void submitNetworkRequest(){
         _state = 0;
     }
-    bool checkOnStatus()
-    {
+
+
+
+
+    bool checkOnStatus(){
         _count++;
         /* Job request has just been received */
-        if (_state == Received)
-        {
+        if (_state == Received){
             _state++;
             /* Forward the job request to the engineer */
             _engineer.submitNetworkRequest();
             cout << "submitted to Facilities - " << _count << 
               " phone calls so far" << endl;
         }
-        else if (_state == SubmitToEngineer)
-        {
+
+
+
+        else if (_state == SubmitToEngineer){
             /* If engineer is complete, forward to electrician */
             if (_engineer.checkOnStatus())
             {
@@ -111,19 +138,25 @@ class FacilitiesFacade
                   " phone calls so far" << endl;
             }
         }
-        else if (_state == SubmitToElectrician)
-        {
+
+
+
+
+
+        else if (_state == SubmitToElectrician){
             /* If electrician is complete, forward to technician */
-            if (_electrician.checkOnStatus())
-            {
+            if (_electrician.checkOnStatus()){
                 _state++;
                 _technician.submitNetworkRequest();
                 cout << "submitted to MIS - " << _count << 
                   " phone calls so far" << endl;
             }
         }
-        else if (_state == SubmitToTechnician)
-        {
+
+
+
+
+        else if (_state == SubmitToTechnician){
             /* If technician is complete, job is done */
             if (_technician.checkOnStatus())
               return 1;
@@ -131,22 +164,36 @@ class FacilitiesFacade
         /* The job is not entirely complete */
         return 0;
     }
-    int getNumberOfCalls()
 
-    {
+
+
+
+    int getNumberOfCalls(){
         return _count;
     }
+
+
+
+
   private:
-    enum States
-    {
+    enum States{
         Received, SubmitToEngineer, SubmitToElectrician, SubmitToTechnician
     };
+
+
+
     int _state;
     int _count;
     FacilitiesDepartment _engineer;
     ElectricianUnion _electrician;
     MisDepartment _technician;
 };
+
+
+
+
+
+
 
 int main()
 {
@@ -159,3 +206,51 @@ int main()
   cout << "job completed after only " << facilities.getNumberOfCalls() << 
     " phone calls" << endl;
 }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

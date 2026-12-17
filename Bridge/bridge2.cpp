@@ -4,19 +4,33 @@
 
 using namespace std;
 
+
+
+ 
 class TimeImp {
   public:
-    TimeImp(int hr, int min) {
+    TimeImp(int hr, int min) {//constructor 
         hr_ = hr;
         min_ = min;
     }
+
+
+
     virtual void tell() {
         cout << "time is " << setw(2) << setfill('0') << hr_ << min_ << endl;
     }
+
+
   protected:
     int hr_, min_;
 };
 
+
+
+
+
+
+//concrete class
 class CivilianTimeImp: public TimeImp {
   public:
     CivilianTimeImp(int hr, int min, int pm): TimeImp(hr, min) {
@@ -26,14 +40,32 @@ class CivilianTimeImp: public TimeImp {
           strcpy(whichM_, " AM");
     }
 
+
+
     /* virtual */
     void tell() {
         cout << "time is " << hr_ << ":" << min_ << whichM_ << endl;
     }
+
+
+
   protected:
     char whichM_[4];
 };
 
+
+
+
+
+
+
+
+
+
+
+
+
+//concrete class
 class ZuluTimeImp: public TimeImp {
   public:
     ZuluTimeImp(int hr, int min, int zone): TimeImp(hr, min) {
@@ -43,28 +75,56 @@ class ZuluTimeImp: public TimeImp {
           strcpy(zone_, " Central Standard Time");
     }
 
+
+
+
     /* virtual */
     void tell() {
         cout << "time is " << setw(2) << setfill('0') << hr_ << min_ << zone_ <<
           endl;
     }
+
+
+
   protected:
     char zone_[30];
 };
 
+
+
+
+
+
+
 class Time {
   public:
     Time(){}
+
+
     Time(int hr, int min) {
         imp_ = new TimeImp(hr, min);
     }
+
+
+
     virtual void tell() {
         imp_->tell();
     }
+
+
   protected:
     TimeImp *imp_;
 };
 
+
+
+
+
+
+
+
+
+//concrete class
 class CivilianTime: public Time {
   public:
     CivilianTime(int hr, int min, int pm) {
@@ -72,6 +132,13 @@ class CivilianTime: public Time {
     }
 };
 
+
+
+
+
+
+
+//concrete class
 class ZuluTime: public Time {
   public:
     ZuluTime(int hr, int min, int zone) {
@@ -92,9 +159,11 @@ class ZuluTime: public Time {
 
 
 
-
+//client 
 int main() {
   Time *times[3];
+
+
   times[0] = new Time(14, 30);
   times[1] = new CivilianTime(2, 30, 1);
   times[2] = new ZuluTime(14, 30, 6);

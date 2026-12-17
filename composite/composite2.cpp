@@ -3,41 +3,44 @@
 #include <string>
 using namespace std;
 
-class Component
-{
+class Component{
   public:
     virtual void traverse() = 0;
 };
 
-class File: public Component
-{
+
+
+
+
+
+class File: public Component{
     string filename;
   public:
-    File(string val)
-    {
+    File(string val){
         filename = val;
     }
-    void traverse()
-    {
+    void traverse(){
         cout << filename << " ";
     }
 };
 
-class Composite: public Component
-{
+
+
+
+
+
+
+class Composite: public Component{
     vector < Component * > children;
     string value;
   public:
-    Composite(string val)
-    {
+    Composite(string val){
         value = val;
     }
-    void add(Component *c)
-    {
+    void add(Component *c){
         children.push_back(c);
     }
-    void traverse()
-    {
+    void traverse(){
         cout << value << endl;
         for (int i = 0; i < children.size(); i++) {
           cout << "-- ";
@@ -47,22 +50,30 @@ class Composite: public Component
     }
 };
 
-class Folder: public Composite
-{
+
+
+
+
+
+
+class Folder: public Composite{
   public:
     // Two different kinds of "con-
     Folder(string val): Composite(val){}
     // tainer" classes.  Most of the
-    void traverse()
-    {
+    void traverse(){
         // "meat" is in the Composite
         cout << "Folder: "; // base class.
         Composite::traverse();
     }
 };
 
-int main()
-{
+
+
+
+
+
+int main(){
   Folder folder1("root");         
   Folder folder2("hw1");          
   Folder folder3("hw2");                 
@@ -84,3 +95,9 @@ int main()
   cout << "----------------" << endl;
   folder3.traverse();
 }
+
+
+
+
+
+

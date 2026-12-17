@@ -2,11 +2,23 @@
 
 using namespace std;
 
+
+//interface 
 class DrawAPI {
    public:
     virtual void drawColor() = 0;
 };
 
+
+
+
+//interface get used by concrete class for Draw...
+
+
+
+
+
+//concrete class
 class DrawRed: public DrawAPI {
    public:
     void drawColor() {
@@ -14,6 +26,14 @@ class DrawRed: public DrawAPI {
    }
 };
 
+
+
+
+
+
+
+
+//cibcrete class
 class DrawGreen: public DrawAPI {
    public:
     void drawColor() {
@@ -21,6 +41,14 @@ class DrawGreen: public DrawAPI {
    }
 };
 
+
+
+
+
+
+
+
+//abstract class
 class Shape {
    protected:
     DrawAPI *drawAPI;
@@ -28,9 +56,23 @@ class Shape {
       this->drawAPI = drawAPI;
     }
    public:
+
+
     virtual void draw() = 0;	
 };
 
+
+//we created an abstract class 
+//the constructor has a pointer to a DrawAPI object
+//
+
+
+
+
+
+
+
+//concrete class
 class Circle: public Shape {
    private:
     int x, y, radius;
@@ -40,12 +82,28 @@ class Circle: public Shape {
         this->y = y;  
         this->radius = radius;
     }
+
+//the concrete classes for shapes inher from Shape class (the base class)
+//which allow us to use Draw and the pointer 
+
     void draw() {
         cout << "Drawing Circle with radius: " << radius << ", at x: " << x << ", y: " << y << " ";
         drawAPI->drawColor();
     }
 };
 
+
+
+
+
+
+
+
+
+
+
+
+//concrete class
 class Square: public Shape {
    private:
     int x, y, x2, y2;
@@ -56,14 +114,30 @@ class Square: public Shape {
         this->x2 = x2;  
         this->y2 = y2;
     }
+
+
+
     void draw() {
         cout << "Drawing Square at x1: " << x << ", y1: " << y << ", x2: " << x2 << ", y2: " << y2 << " ";
         drawAPI->drawColor();
     }
 };
 
-int main()
-{
+
+
+
+
+
+
+
+
+
+
+
+
+
+//client
+int main(){
    cout << "Hello World" << endl; 
    Shape *redCircle = new Circle(100,100, 10, new DrawRed());
    Shape *greenCircle = new Circle(100,100, 10, new DrawGreen());

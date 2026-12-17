@@ -1,18 +1,26 @@
 #include <iostream>
 
 using namespace std;
-
+//interface
 class I {
 	public:
 		virtual void play() = 0;
 };
 
+
+
+
+//concrete
 class Toy: public I {
   public:
-    void play() {
+    void play() {//implemenation of play 
         cout << "play ";
     }
 };
+
+
+
+
 
 class Scope: public I {
   public:
@@ -27,6 +35,11 @@ class Scope: public I {
     I* p;
 };
 
+
+
+
+
+//concrete 
 class Muffler: public I {
   public:
     Muffler(I *p) {
@@ -40,8 +53,20 @@ class Muffler: public I {
     I* p;
 };
 
+
+
+
+
 int main() {
   I *toy = new Scope(new Muffler(new Toy()));
   toy->play();
   cout << '\n';
 }
+
+
+
+
+
+
+
+

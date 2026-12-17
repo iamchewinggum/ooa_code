@@ -2,7 +2,7 @@
 #define ____Integer__
 
 #include "Number.h"
-
+//----------------------------------->Number
 class Integer : public Number{
 private:
     int value;
@@ -15,3 +15,4 @@ public:
 };
 
 #endif
+        
