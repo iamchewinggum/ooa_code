@@ -10,6 +10,8 @@ class I {
 
 
 
+
+
 //concrete
 class Toy: public I {
   public:
@@ -22,15 +24,23 @@ class Toy: public I {
 
 
 
+
+
+
+
+//decorator
 class Scope: public I {
   public:
 	Scope(I *p) {
 		this->p = p;
 	}
+
+
     void play() {
         p->play();
         cout << "accurately ";
     };
+    
   private:
     I* p;
 };
@@ -38,13 +48,16 @@ class Scope: public I {
 
 
 
-
+//decorator
 //concrete 
 class Muffler: public I {
   public:
     Muffler(I *p) {
 		this->p = p;
 	}
+
+
+
     void play() {
         p->play();
         cout << "quietly ";

@@ -3,29 +3,33 @@
 
 using namespace std;
 
-class AlarmListener
-{
+class AlarmListener{
   public:
     virtual void alarm() = 0;
 };
 
-class SensorSystem
-{
+
+
+
+
+class SensorSystem{
     vector < AlarmListener * > listeners;
   public:
-    void attach(AlarmListener *al)
-    {
+    void attach(AlarmListener *al){
         listeners.push_back(al);
     }
-    void soundTheAlarm()
-    {
+    void soundTheAlarm(){
         for (int i = 0; i < listeners.size(); i++)
           listeners[i]->alarm();
     }
 };
 
-class Lighting: public AlarmListener
-{
+
+
+
+
+
+class Lighting: public AlarmListener{
   public:
      /*virtual*/void alarm()
     {
@@ -33,8 +37,11 @@ class Lighting: public AlarmListener
     }
 };
 
-class Gates: public AlarmListener
-{
+
+
+
+
+class Gates: public AlarmListener{
   public:
      /*virtual*/void alarm()
     {
@@ -42,43 +49,52 @@ class Gates: public AlarmListener
     }
 };
 
-class CheckList
-{
-    virtual void localize()
-    {
+
+
+
+
+
+class CheckList{
+    virtual void localize(){
         cout << "   establish a perimeter" << '\n';
     }
-    virtual void isolate()
-    {
+    virtual void isolate(){
         cout << "   isolate the grid" << '\n';
     }
-    virtual void identify()
-    {
+    virtual void identify(){
         cout << "   identify the source" << '\n';
     }
   public:
-    void byTheNumbers()
-    {
+    void byTheNumbers(){
         // Template Method design pattern
         localize();
         isolate();
         identify();
     }
 };
+
+
+
+
+
 // class inheri.  // type inheritance
 class Surveillance: public CheckList, public AlarmListener
 {
-     /*virtual*/void isolate()
-    {
+     /*virtual*/void isolate(){ 
         cout << "   train the cameras" << '\n';
     }
   public:
-     /*virtual*/void alarm()
-    {
+     /*virtual*/void alarm(){
         cout << "Surveillance - by the numbers:" << '\n';
         byTheNumbers();
     }
 };
+
+
+
+
+
+
 
 int main()
 {

@@ -10,7 +10,7 @@ class Element{//----------------------------------------------------------------
 
 
 
-
+/////////////////////////////////////////////////////////////////////////////////////////
 
 //concrete class 
 class This: public Element{
@@ -31,8 +31,9 @@ class This: public Element{
 class That: public Element{
   public:
      /*virtual*/void accept(Visitor &v);
-    string that()
-    {
+    
+    
+     string that(){
         return "That";
     }
 };
@@ -46,8 +47,9 @@ class That: public Element{
 class TheOther: public Element{
   public:
      /*virtual*/void accept(Visitor &v);
-    string theOther()
-    {
+    
+    
+     string theOther(){
         return "TheOther";
     }
 };
@@ -70,7 +72,7 @@ class Visitor{//----------------------------------------------------------------
     virtual void visit(TheOther *e) = 0;
 };
 
-
+//////////////////////////////////////////////////////////////////////////
  /*virtual*/void This::accept(Visitor &v){
   v.visit(this);
 }
@@ -94,16 +96,13 @@ class Visitor{//----------------------------------------------------------------
 
 // 3. Create a "visitor" derived class for each "operation" to do on "elements"
 class UpVisitor: public Visitor{
-     /*virtual*/void visit(This *e)
-    {
+     /*virtual*/void visit(This *e){
         cout << "do Up on " + e->thiss() << '\n';
     }
-     /*virtual*/void visit(That *e)
-    {
+     /*virtual*/void visit(That *e){
         cout << "do Up on " + e->that() << '\n';
     }
-     /*virtual*/void visit(TheOther *e)
-    {
+     /*virtual*/void visit(TheOther *e){
         cout << "do Up on " + e->theOther() << '\n';
     }
 };
